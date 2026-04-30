@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+
+logs/
+data/state.json
+data/*.tmp
+
+*.bak
+*.bak.*
+*.tmp
+*.swp
+
+.DS_Store
+
+# 敏感配置，尤其是微信 target / token
+config.json
