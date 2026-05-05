@@ -1696,9 +1696,11 @@ def main():
 
         # 获取行情：KimiFinance 优先，失败降级到网页（429冷却期内自动跳过）
         if market == "CN":
-            tick = _kimi_price(code, market) or fetch_cn_quote(code, session)
+            _t = _kimi_price(code, market)
+            tick = _t if _t is not None and _t.get("price") is not None else fetch_cn_quote(code, session)
         elif market == "HK":
-            tick = _kimi_price(code, market) or fetch_hk_us_quote(code, session)
+            _t = _kimi_price(code, market)
+            tick = _t if _t is not None and _t.get("price") is not None else fetch_hk_us_quote(code, session)
         elif market == "US":
             tick = _kimi_price(code, market)
         else:
@@ -2012,9 +2014,11 @@ def snapshot():
             tick = {"price": last["p"], "change_ratio_acc": last.get("chg"), "_from_cache": True}
         elif is_market_open(market):
             if market == "CN":
-                tick = _fetch_kimi_price(code, kimi_cfg, market) or fetch_cn_quote(code, session)
+                _t = _fetch_kimi_price(code, kimi_cfg, market)
+                tick = _t if _t is not None and _t.get("price") is not None else fetch_cn_quote(code, session)
             elif market == "HK":
-                tick = _fetch_kimi_price(code, kimi_cfg, market) or fetch_hk_us_quote(code, session)
+                _t = _fetch_kimi_price(code, kimi_cfg, market)
+                tick = _t if _t is not None and _t.get("price") is not None else fetch_hk_us_quote(code, session)
             elif market == "US":
                 tick = _fetch_kimi_price(code, kimi_cfg, market)
             else:
